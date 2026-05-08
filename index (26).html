@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Writer's Guide">
+<title>Young Writer's Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#FAFAFA;color:#212121;overflow-x:hidden}
+:root{
+  --purple:#6A1B9A;--purpleL:#F3E5F5;
+  --pink:#AD1457;--pinkL:#FCE4EC;
+  --blue:#1565C0;--blueL:#E3F2FD;
+  --teal:#00695C;--tealL:#E0F2F1;
+  --orange:#E65100;--orangeL:#FFF3E0;
+  --green:#2E7D32;--greenL:#E8F5E9;
+  --red:#B71C1C;--redL:#FFEBEE;
+  --navy:#1A237E;--navyL:#E8EAF6;
+  --amber:#F57F17;--amberL:#FFFDE7;
+  --brown:#4E342E;--brownL:#EFEBE9;
+}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:var(--purple);color:white;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hdr h1{font-size:17px;font-weight:800;letter-spacing:.2px}
+.menu-btn{background:none;border:none;color:white;font-size:22px;cursor:pointer;padding:6px 8px;border-radius:8px;line-height:1}
+
+/* SIDEBAR */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:none}
+.overlay.on{display:block}
+.sidebar{position:fixed;top:52px;left:0;bottom:0;width:260px;background:white;z-index:201;overflow-y:auto;transform:translateX(-100%);transition:transform .25s ease;box-shadow:2px 0 8px rgba(0,0,0,.1)}
+.sidebar.on{transform:translateX(0)}
+.nav-group{padding:6px 0;border-bottom:1px solid #F0F0F0}
+.nav-lbl{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#999;padding:8px 16px 4px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;font-size:14px;font-weight:600;color:#212121;border-left:3px solid transparent;transition:background .15s}
+.nav-item:hover{background:#F5F5F5}
+.nav-item.on{background:var(--purpleL);border-left-color:var(--purple);color:var(--purple)}
+
+/* CONTENT */
+.content{padding:16px 16px 80px;max-width:680px;margin:0 auto}
+.sec{display:none}
+.sec.on{display:block}
+
+/* SECTION HEADER */
+.sec-hdr{border-radius:16px;padding:18px 20px;margin-bottom:18px;color:white}
+.sec-hdr h2{font-size:24px;font-weight:900;margin-bottom:4px}
+.sec-hdr p{font-size:13px;opacity:.9;font-weight:600}
+
+/* WORD CARDS */
+.wcard{border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.wcard-hdr{padding:10px 16px;color:white;font-weight:800;font-size:14px}
+.wcard-body{padding:10px 14px;background:white}
+.pill{display:inline-block;background:#F0F0F0;border-radius:20px;padding:2px 10px;margin:2px 3px;font-size:13px;font-weight:600}
+
+/* FIGURE CARDS */
+.fcard-hdr{padding:12px 16px;color:white}
+.fcard-hdr h3{font-size:18px;font-weight:900;margin-bottom:2px}
+.fcard-hdr p{font-size:12px;opacity:.9;font-weight:600}
+.fcard-body{background:white;padding:10px 16px}
+.ex-row{padding:6px 0;border-bottom:1px solid #F5F5F5;font-size:13px;font-style:italic;color:#333}
+.ex-row:last-child{border-bottom:none}
+.ex-lbl{font-style:normal;font-weight:700;font-size:11px;margin-right:5px;text-transform:uppercase}
+
+/* SDT */
+.sdt-tell{background:var(--redL);padding:9px 14px;font-size:13px;color:var(--red);font-weight:700}
+.sdt-show{background:var(--greenL);padding:9px 14px;font-size:13px;color:var(--green);font-style:italic;line-height:1.5}
+
+/* CHECKLIST */
+.chk-hdr{padding:10px 16px;color:white;font-weight:800;font-size:15px}
+.chk-row{display:flex;gap:12px;padding:10px 16px;background:white;border-bottom:1px solid #F5F5F5;align-items:flex-start;cursor:pointer}
+.chk-box{width:22px;height:22px;border-radius:6px;flex-shrink:0;margin-top:1px;border:2px solid #DDD;display:flex;align-items:center;justify-content:center;color:white;font-size:13px;font-weight:800;transition:all .2s}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #E0E0E0;display:flex;height:60px;box-shadow:0 -2px 12px rgba(0,0,0,.08);z-index:99}
+.bnav-btn{flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#999;transition:color .15s}
+.bnav-btn.on{color:var(--purple)}
+.bnav-icon{font-size:20px;line-height:1;transition:transform .15s}
+.bnav-btn.on .bnav-icon{transform:translateY(-2px)}
+
+/* HOME GRID */
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.home-card{border:none;border-radius:14px;padding:14px 8px;cursor:pointer;color:white;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .15s}
+.home-card:active{transform:scale(.96)}
+.home-icon{font-size:26px}
+.home-lbl{font-size:11px;font-weight:800;line-height:1.3;text-align:center}
+
+/* DIALOGUE */
+.dial-rule{background:var(--navyL);padding:10px 14px}
+.dial-num{font-size:22px;font-weight:900;color:var(--navy);line-height:1}
+.dial-title{font-weight:700;font-size:13px;color:var(--navy)}
+.dial-wrong{background:var(--redL);padding:8px 14px;font-size:12px;color:var(--red);font-style:italic}
+.dial-right{background:var(--greenL);padding:8px 14px;font-size:12px;color:var(--green);font-style:italic;white-space:pre-line}
+.dial-lbl{font-style:normal;font-weight:800;font-size:10px;margin-right:4px}
+
+/* TIPS */
+.tip-card{display:flex;border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tip-icon{width:52px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.tip-body{background:white;padding:12px 14px;flex:1}
+.tip-title{font-weight:800;font-size:14px;margin-bottom:3px}
+.tip-text{font-size:13px;color:#555;line-height:1.5}
+
+/* STEP */
+.step-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #F5F5F5;align-items:flex-start}
+.step-row:last-child{border-bottom:none}
+.step-num{width:22px;height:22px;border-radius:50%;color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h1>✏️ Young Writer's Guide</h1>
+  <div style="width:38px"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="nav-group">
+    <div class="nav-item on" id="nav-home" onclick="go('home')">🏠 Home</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-lbl">Word Power</div>
+    <div class="nav-item" id="nav-words" onclick="go('words')">🔄 Action Words</div>
+    <div class="nav-item" id="nav-feelings" onclick="go('feelings')">💫 Feeling Words</div>
+    <div class="nav-item" id="nav-adjs" onclick="go('adjs')">🎨 Describing Words</div>
+    <div class="nav-item" id="nav-advs" onclick="go('advs')">⚡ Adverbs</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-lbl">Techniques</div>
+    <div class="nav-item" id="nav-figures" onclick="go('figures')">✨ Figures of Speech</div>
+    <div class="nav-item" id="nav-starters" onclick="go('starters')">🚀 Sentence Starters</div>
+    <div class="nav-item" id="nav-conns" onclick="go('conns')">🔗 Connectives</div>
+    <div class="nav-item" id="nav-sdt" onclick="go('sdt')">🎭 Show Don't Tell</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-lbl">Writing Types</div>
+    <div class="nav-item" id="nav-types" onclick="go('types')">📖 All 7 Types</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-lbl">Rules & Tips</div>
+    <div class="nav-item" id="nav-dialogue" onclick="go('dialogue')">💬 Dialogue Rules</div>
+    <div class="nav-item" id="nav-checklist" onclick="go('checklist')">✅ Checklist</div>
+    <div class="nav-item" id="nav-mistakes" onclick="go('mistakes')">⚠️ Common Mistakes</div>
+    <div class="nav-item" id="nav-tips" onclick="go('tips')">🌟 Golden Tips</div>
+  </div>
+</nav>
+
+<div class="content">
+  <!-- HOME -->
+  <div class="sec on" id="sec-home">
+    <div style="background:linear-gradient(135deg,#6A1B9A,#4A148C);border-radius:20px;padding:22px 20px;color:white;margin-bottom:20px">
+      <div style="font-size:24px;font-weight:900;margin-bottom:8px;line-height:1.2">✏️ Young Writer's<br>Reference Guide</div>
+      <div style="font-size:13px;opacity:.9;font-weight:600">Tap any section to find what you need. Use this while you write.</div>
+    </div>
+    <div class="home-grid">
+      <button class="home-card" style="background:#AD1457" onclick="go('words')"><span class="home-icon">🔄</span><span class="home-lbl">Action Words</span></button>
+      <button class="home-card" style="background:#F57F17" onclick="go('feelings')"><span class="home-icon">💫</span><span class="home-lbl">Feeling Words</span></button>
+      <button class="home-card" style="background:#00695C" onclick="go('adjs')"><span class="home-icon">🎨</span><span class="home-lbl">Describing Words</span></button>
+      <button class="home-card" style="background:#1565C0" onclick="go('advs')"><span class="home-icon">⚡</span><span class="home-lbl">Adverbs</span></button>
+      <button class="home-card" style="background:#6A1B9A" onclick="go('figures')"><span class="home-icon">✨</span><span class="home-lbl">Figures of Speech</span></button>
+      <button class="home-card" style="background:#E65100" onclick="go('starters')"><span class="home-icon">🚀</span><span class="home-lbl">Sentence Starters</span></button>
+      <button class="home-card" style="background:#00695C" onclick="go('conns')"><span class="home-icon">🔗</span><span class="home-lbl">Connectives</span></button>
+      <button class="home-card" style="background:#2E7D32" onclick="go('sdt')"><span class="home-icon">🎭</span><span class="home-lbl">Show Don't Tell</span></button>
+      <button class="home-card" style="background:#6A1B9A" onclick="go('types')"><span class="home-icon">📖</span><span class="home-lbl">Writing Types</span></button>
+      <button class="home-card" style="background:#1A237E" onclick="go('dialogue')"><span class="home-icon">💬</span><span class="home-lbl">Dialogue Rules</span></button>
+      <button class="home-card" style="background:#00695C" onclick="go('checklist')"><span class="home-icon">✅</span><span class="home-lbl">Checklist</span></button>
+      <button class="home-card" style="background:#F57F17" onclick="go('tips')"><span class="home-icon">🌟</span><span class="home-lbl">Golden Tips</span></button>
+    </div>
+  </div>
+
+  <!-- WORDS -->
+  <div class="sec" id="sec-words">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#AD1457,#880E4F)"><h2>🔄 Action Words</h2><p>Never use a boring word when a brilliant one is right here</p></div>
+    <div id="words-out"></div>
+  </div>
+
+  <!-- FEELINGS -->
+  <div class="sec" id="sec-feelings">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#F57F17,#E65100)"><h2>💫 Feeling Words</h2><p>Rich words for every emotion</p></div>
+    <div id="feelings-out"></div>
+  </div>
+
+  <!-- ADJS -->
+  <div class="sec" id="sec-adjs">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#00695C,#004D40)"><h2>🎨 Describing Words</h2><p>Adjectives for every type of detail</p></div>
+    <div id="adjs-out"></div>
+  </div>
+
+  <!-- ADVS -->
+  <div class="sec" id="sec-advs">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#1565C0,#0D47A1)"><h2>⚡ Adverbs</h2><p>Words that power up your verbs and sentences</p></div>
+    <div id="advs-out"></div>
+  </div>
+
+  <!-- FIGURES -->
+  <div class="sec" id="sec-figures">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#6A1B9A,#4A148C)"><h2>✨ Figures of Speech</h2><p>Use these to make your writing come alive</p></div>
+    <div id="figures-out"></div>
+  </div>
+
+  <!-- STARTERS -->
+  <div class="sec" id="sec-starters">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#E65100,#BF360C)"><h2>🚀 Sentence Starters</h2><p>Ready-made openings for any mood or moment</p></div>
+    <div id="starters-out"></div>
+  </div>
+
+  <!-- CONNS -->
+  <div class="sec" id="sec-conns">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#00695C,#004D40)"><h2>🔗 Connectives</h2><p>Link your ideas and vary how you start sentences</p></div>
+    <div id="conns-out"></div>
+  </div>
+
+  <!-- SDT -->
+  <div class="sec" id="sec-sdt">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#2E7D32,#1B5E20)"><h2>🎭 Show Don't Tell</h2><p>The difference between good writing and great writing</p></div>
+    <div style="background:var(--greenL);border-radius:12px;padding:14px;margin-bottom:16px;font-size:13px;line-height:1.6"><strong style="color:var(--green)">The rule: </strong>Do not just name a feeling. Show it through what the body does, what the character notices, what they think.</div>
+    <div id="sdt-out"></div>
+  </div>
+
+  <!-- TYPES -->
+  <div class="sec" id="sec-types">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#6A1B9A,#4A148C)"><h2>📖 Writing Types</h2><p>Structure reminders for all 7 types</p></div>
+    <div id="types-out"></div>
+  </div>
+
+  <!-- DIALOGUE -->
+  <div class="sec" id="sec-dialogue">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#1A237E,#0D1757)"><h2>💬 Dialogue Rules</h2><p>How to write speech correctly every time</p></div>
+    <div id="dialogue-out"></div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="sec" id="sec-checklist">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#00695C,#004D40)"><h2>✅ Self-Editing Checklist</h2><p>Tick every box before you hand in your writing</p></div>
+    <div id="checklist-out"></div>
+    <button onclick="resetChecklist()" style="margin-top:14px;background:#00695C;color:white;border:none;border-radius:24px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer">Reset all ticks</button>
+  </div>
+
+  <!-- MISTAKES -->
+  <div class="sec" id="sec-mistakes">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#B71C1C,#7F0000)"><h2>⚠️ Common Mistakes</h2><p>Read this list until you stop making these</p></div>
+    <div id="mistakes-out"></div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="sec" id="sec-tips">
+    <div class="sec-hdr" style="background:linear-gradient(135deg,#F57F17,#E65100)"><h2>🌟 Golden Tips</h2><p>The habits of great writers</p></div>
+    <div id="tips-out"></div>
+  </div>
+</div>
+
+<nav class="bnav">
+  <button class="bnav-btn on" id="bnav-home" onclick="go('home')"><span class="bnav-icon">🏠</span><span>Home</span></button>
+  <button class="bnav-btn" id="bnav-words" onclick="go('words')"><span class="bnav-icon">🔄</span><span>Words</span></button>
+  <button class="bnav-btn" id="bnav-figures" onclick="go('figures')"><span class="bnav-icon">✨</span><span>Figures</span></button>
+  <button class="bnav-btn" id="bnav-starters" onclick="go('starters')"><span class="bnav-icon">🚀</span><span>Starters</span></button>
+  <button class="bnav-btn" id="bnav-checklist" onclick="go('checklist')"><span class="bnav-icon">✅</span><span>Check</span></button>
+</nav>
+
+<script>
+const WORDS=[
+  {boring:"SAID",col:"#AD1457",fill:"#FCE4EC",words:["whispered","shouted","murmured","exclaimed","replied","snapped","pleaded","gasped","muttered","declared","boasted","warned","insisted","begged","announced","laughed","sighed","groaned","bellowed","breathed"]},
+  {boring:"WALKED",col:"#6A1B9A",fill:"#F3E5F5",words:["trudged","marched","crept","tiptoed","stomped","strolled","wandered","dashed","scurried","limped","swaggered","shuffled","sprinted","glided","stumbled","prowled","paced","bolted","sauntered","scrambled"]},
+  {boring:"WENT / MOVED",col:"#00695C",fill:"#E0F2F1",words:["raced","charged","bolted","rushed","drifted","clambered","soared","plunged","lurched","crawled","thundered","leapt","bounded","veered","retreated","surged","slipped","swooped","tumbled","careered"]},
+  {boring:"LOOKED",col:"#1565C0",fill:"#E3F2FD",words:["stared","glared","gazed","peered","glanced","observed","scrutinised","spotted","studied","glimpsed","squinted","surveyed","noticed","admired","eyed","watched","scanned","examined","fixed on","zeroed in"]},
+  {boring:"THOUGHT",col:"#1A237E",fill:"#E8EAF6",words:["wondered","pondered","reflected","considered","imagined","realised","believed","suspected","concluded","mused","contemplated","speculated","decided","figured","sensed","recalled","questioned","reasoned","assumed","doubted"]},
+  {boring:"NICE / GOOD",col:"#2E7D32",fill:"#E8F5E9",words:["wonderful","magnificent","delightful","superb","brilliant","splendid","remarkable","exceptional","glorious","outstanding","enchanting","charming","breathtaking","stunning","impressive","dazzling","extraordinary","exquisite","spectacular","admirable"]},
+  {boring:"BAD",col:"#B71C1C",fill:"#FFEBEE",words:["dreadful","terrible","awful","horrifying","ghastly","wicked","vile","hideous","appalling","despicable","sinister","shocking","grim","miserable","disastrous","repulsive","dire","abysmal","atrocious","harrowing"]},
+  {boring:"BIG",col:"#E65100",fill:"#FFF3E0",words:["enormous","gigantic","colossal","massive","immense","towering","vast","tremendous","mighty","mammoth","hulking","monumental","staggering","grand","imposing","looming","oversized","expansive","formidable","thunderous"]},
+  {boring:"SMALL",col:"#4E342E",fill:"#EFEBE9",words:["tiny","miniature","petite","microscopic","dainty","slight","compact","puny","delicate","diminutive","minuscule","fragile","wee","slender","narrow","bantam","modest","faint","meagre","wispy"]},
+];
+const FEELINGS=[
+  {name:"HAPPY 😊",col:"#F57F17",fill:"#FFFDE7",words:["elated","overjoyed","ecstatic","blissful","gleeful","jubilant","radiant","thrilled","euphoric","content","cheerful","giddy","lighthearted","exhilarated","beaming","delighted","exuberant","joyful","uplifted","glowing"]},
+  {name:"SAD 😢",col:"#1565C0",fill:"#E3F2FD",words:["melancholy","heartbroken","forlorn","despairing","devastated","woeful","crestfallen","wretched","sorrowful","dejected","gloomy","disheartened","inconsolable","mournful","desolate","downcast","heavy-hearted","subdued","bereft","grief-stricken"]},
+  {name:"ANGRY 😠",col:"#B71C1C",fill:"#FFEBEE",words:["furious","enraged","livid","seething","outraged","incensed","irate","exasperated","bitter","resentful","indignant","fuming","agitated","infuriated","boiling","inflamed","hostile","irritated","provoked","bristling"]},
+  {name:"SCARED 😨",col:"#6A1B9A",fill:"#F3E5F5",words:["terrified","petrified","horrified","apprehensive","anxious","panic-stricken","alarmed","trembling","wary","timid","uneasy","dread-filled","shaken","frozen","rattled","startled","unsettled","fearful","paralysed","haunted"]},
+  {name:"SURPRISED 😲",col:"#00695C",fill:"#E0F2F1",words:["astonished","astounded","bewildered","dumbfounded","stunned","speechless","flabbergasted","awestruck","staggered","perplexed","baffled","wide-eyed","thunderstruck","disbelieving","incredulous","gobsmacked","jolted","shaken","caught off guard","taken aback"]},
+  {name:"EXCITED 🤩",col:"#E65100",fill:"#FFF3E0",words:["exhilarated","eager","animated","enthusiastic","passionate","restless","impatient","buzzing","energised","electric","alive","pumped","giddy","fizzing","charged","fervent","fired up","raring to go","keyed up","bursting"]},
+  {name:"CONFIDENT 💪",col:"#2E7D32",fill:"#E8F5E9",words:["bold","brave","fearless","determined","courageous","assured","poised","resolute","proud","empowered","daring","steadfast","unflinching","unshakeable","self-assured","dauntless","positive","capable","strong","commanding"]},
+  {name:"CONFUSED 🤔",col:"#1A237E",fill:"#E8EAF6",words:["bewildered","baffled","perplexed","puzzled","muddled","disoriented","flustered","overwhelmed","mystified","dazed","stumped","rattled","lost","uncertain","unsure","hazy","at a loss","thrown","disorientated","tangled"]},
+];
+const ADJS=[
+  {cat:"Size",col:"#1565C0",fill:"#E3F2FD",words:["tiny","miniature","enormous","gigantic","colossal","massive","immense","towering","vast","petite","compact","mammoth","hulking","staggering","grand","expansive","looming","wee","slender","slight"]},
+  {cat:"Shape",col:"#6A1B9A",fill:"#F3E5F5",words:["round","jagged","curved","pointed","flat","lumpy","oval","slender","twisted","hollow","angular","lopsided","crooked","narrow","broad","triangular","asymmetrical","irregular","cylindrical","spiral"]},
+  {cat:"Colour",col:"#AD1457",fill:"#FCE4EC",words:["crimson","golden","ivory","azure","scarlet","ebony","silver","violet","copper","turquoise","amber","emerald","pearl","charcoal","navy","rust","alabaster","jade","cobalt","rose"]},
+  {cat:"Texture",col:"#E65100",fill:"#FFF3E0",words:["rough","silky","slimy","velvety","bumpy","smooth","fuzzy","prickly","gritty","glossy","powdery","sticky","coarse","rubbery","leathery","brittle","crumbly","waxy","grainy","feathery"]},
+  {cat:"Age",col:"#4E342E",fill:"#EFEBE9",words:["ancient","youthful","aged","timeless","brand-new","old-fashioned","withered","crumbling","weathered","pristine","vintage","modern","antique","worn","battered","faded","time-worn","fresh","well-worn","crumbling"]},
+  {cat:"Weather",col:"#00695C",fill:"#E0F2F1",words:["scorching","freezing","stormy","breezy","humid","icy","frosty","blistering","bitter","sweltering","misty","overcast","gloomy","crisp","damp","searing","sultry","bleak","drizzly","radiant"]},
+  {cat:"Sound",col:"#1A237E",fill:"#E8EAF6",words:["deafening","melodious","shrill","thunderous","whispery","booming","hushed","piercing","soothing","grating","muffled","haunting","resonant","tinny","discordant","lilting","droning","rumbling","crackling","hissing"]},
+  {cat:"Taste",col:"#F57F17",fill:"#FFFDE7",words:["bitter","tangy","savoury","sweet","sour","spicy","bland","mouth-watering","rich","sharp","mellow","pungent","velvety","refreshing","zesty","fiery","delicate","syrupy","tart","smoky"]},
+  {cat:"Character",col:"#2E7D32",fill:"#E8F5E9",words:["courageous","cunning","generous","mischievous","patient","stubborn","caring","ruthless","timid","bold","loyal","deceitful","noble","reckless","compassionate","shrewd","tenacious","witty","headstrong","gracious"]},
+  {cat:"Light",col:"#1A237E",fill:"#E8EAF6",words:["dazzling","dim","gleaming","murky","radiant","shadowy","glistening","faint","luminous","blazing","flickering","dusky","shimmering","blinding","hazy","golden","pale","inky","silvery","glowing"]},
+  {cat:"Feelings",col:"#B71C1C",fill:"#FFEBEE",words:["overwhelming","tender","hollow","restless","serene","turbulent","raw","sombre","wistful","fierce","trembling","numb","electric","fragile","burning","aching","glowing","heavy","alive","empty"]},
+  {cat:"Beauty",col:"#6A1B9A",fill:"#F3E5F5",words:["stunning","gorgeous","dazzling","elegant","magnificent","resplendent","graceful","breathtaking","striking","exquisite","ravishing","enchanting","glorious","sublime","splendid","radiant","majestic","alluring","delicate","mesmerising"]},
+];
+const ADVS=[
+  {cat:"How things happen",col:"#AD1457",fill:"#FCE4EC",words:["swiftly","gently","ferociously","elegantly","cautiously","frantically","tenderly","boldly","clumsily","gracefully","furiously","silently","desperately","effortlessly","nervously","reluctantly","fiercely","softly","briskly","wearily"]},
+  {cat:"How much",col:"#6A1B9A",fill:"#F3E5F5",words:["completely","barely","tremendously","slightly","deeply","exceedingly","utterly","intensely","hardly","scarcely","immensely","terribly","remarkably","extraordinarily","almost","nearly","quite","rather","fairly","utterly"]},
+  {cat:"When things happen",col:"#00695C",fill:"#E0F2F1",words:["suddenly","gradually","eventually","immediately","finally","instantly","previously","lately","already","shortly","unexpectedly","abruptly","constantly","seldom","at once","in time","once","soon","by now","at last"]},
+  {cat:"Where things happen",col:"#1565C0",fill:"#E3F2FD",words:["nearby","far away","above","below","around","everywhere","within","beyond","beneath","overhead","alongside","inside","outside","ahead","behind","upstairs","downstairs","elsewhere","underground","overhead"]},
+  {cat:"How often",col:"#E65100",fill:"#FFF3E0",words:["always","never","frequently","seldom","occasionally","constantly","rarely","repeatedly","sometimes","regularly","endlessly","persistently","sporadically","daily","weekly","often","infrequently","perpetually","intermittently","ceaselessly"]},
+  {cat:"Sentence starters",col:"#2E7D32",fill:"#E8F5E9",words:["Surprisingly","Fortunately","Meanwhile","Suddenly","Curiously","Regrettably","Incredibly","Tragically","Remarkably","Alarmingly","Thankfully","Strangely","Worryingly","Astonishingly","Mysteriously","Oddly","Terrifyingly","Unexpectedly","Wisely","Disappointingly"]},
+  {cat:"Order and sequence",col:"#1A237E",fill:"#E8EAF6",words:["Firstly","Next","Then","After that","Following this","Subsequently","Eventually","Finally","Lastly","As a result","Therefore","Furthermore","In addition","However","Meanwhile","Shortly after","By the time","At last","At this point","In the end"]},
+];
+const FIGURES=[
+  {name:"Simile",col:"#AD1457",fill:"#FCE4EC",what:"Comparing two things using like or as",ex1:"Her eyes were as bright as stars.",ex2:"He ran like the wind."},
+  {name:"Metaphor",col:"#6A1B9A",fill:"#F3E5F5",what:"Saying something IS something else",ex1:"The classroom was a zoo.",ex2:"Life is a rollercoaster."},
+  {name:"Personification",col:"#1565C0",fill:"#E3F2FD",what:"Giving human feelings to objects or nature",ex1:"The wind whispered through the trees.",ex2:"The sun smiled down on the playground."},
+  {name:"Onomatopoeia",col:"#E65100",fill:"#FFF3E0",what:"A word that sounds like the noise it describes",ex1:"The door creaked and the floorboards groaned.",ex2:"Raindrops pitter-pattered on the roof."},
+  {name:"Alliteration",col:"#00695C",fill:"#E0F2F1",what:"Repeating the same starting sound in nearby words",ex1:"She sells seashells by the seashore.",ex2:"The bold, brave boy bounded forward."},
+  {name:"Hyperbole",col:"#B71C1C",fill:"#FFEBEE",what:"A huge exaggeration for effect",ex1:"I have told you a million times.",ex2:"My bag weighs more than an elephant."},
+  {name:"Rhyme",col:"#1A237E",fill:"#E8EAF6",what:"Words that end with the same sound",ex1:"The cat sat on the mat wearing a hat.",ex2:"The night was bright with silver light."},
+  {name:"Repetition",col:"#2E7D32",fill:"#E8F5E9",what:"Repeating a word or phrase on purpose for effect",ex1:"She ran and ran and ran until she fell.",ex2:"It was dark. So dark. Terrifyingly dark."},
+  {name:"Idiom",col:"#F57F17",fill:"#FFFDE7",what:"A phrase whose meaning differs from the actual words",ex1:"It was raining cats and dogs.",ex2:"She had butterflies in her stomach."},
+  {name:"Oxymoron",col:"#4E342E",fill:"#EFEBE9",what:"Two opposite words placed together",ex1:"There was a deafening silence in the room.",ex2:"It was an open secret at the school."},
+];
+const STARTERS=[
+  {group:"Time and Place",col:"#1565C0",items:["Deep in the heart of the forest, something stirred...","As the golden sun dipped below the horizon, she knew...","Long before anyone else was awake, the old house held its secrets.","In the middle of the crowded market, he spotted something impossible.","High above the misty mountains, a single light flickered.","Just as the clock struck midnight, the door slowly creaked open.","On a bitterly cold morning, nothing seemed out of the ordinary. Yet.","Far across the shimmering ocean, on an island no map had ever shown..."]},
+  {group:"Feelings and Action",col:"#AD1457",items:["Her heart hammering, she stepped through the door.","Without a moment of hesitation, he leapt from the ledge.","Just when all hope seemed lost, a familiar voice rang out.","Trembling with fear, she reached out and touched the cold stone wall.","With a surge of courage she had never felt before, she turned to face it.","Unable to believe her eyes, she blinked. But it was still there.","Heart pounding, every muscle tensed, she took one careful step forward.","Clutching the letter tightly, his hands shaking, he began to read."]},
+  {group:"Senses",col:"#2E7D32",items:["The smell of burnt wood and rain hung heavy in the air.","A deafening crack of thunder split the sky in two.","The soft glow of candlelight flickered across the ancient walls.","Ice-cold water rushed over her feet and she gasped.","Every sound seemed magnified: footsteps, breathing, heartbeats.","The air tasted of salt and something else. Danger.","Silence. Then, slowly, the forest began to whisper.","The warmth of the kitchen reached her before she even opened the door."]},
+  {group:"Mystery and Suspense",col:"#6A1B9A",items:["Nobody had ever returned from the old house. Until now.","Something was not right. She could feel it in her bones.","It was only then that she noticed the shadow, moving on its own.","What happened next, nobody could have predicted.","He had been warned. He had chosen not to listen.","The letter had no name on it. But somehow, she knew it was for her.","She had lived here for ten years. She had never noticed that door before.","Three things were missing from the room. All of them mattered."]},
+  {group:"Opinion Writing",col:"#E65100",items:["It is widely believed that... however, the evidence tells a different story.","There are those who argue... but a closer look reveals...","The question is not whether... but rather why...","Consider for a moment what life would be like if...","The most compelling reason to support this view is...","While it is true that... it is equally important to consider...","The evidence clearly demonstrates that...","One cannot deny the fact that... and yet..."]},
+];
+const CONNS=[
+  {purpose:"Adding an idea",col:"#1565C0",fill:"#E3F2FD",words:["furthermore","moreover","in addition","also","as well as","not only... but also","equally","besides","alongside","similarly"]},
+  {purpose:"Contrasting",col:"#B71C1C",fill:"#FFEBEE",words:["however","although","despite","whereas","on the other hand","nevertheless","yet","even though","in contrast","that said"]},
+  {purpose:"Explaining why",col:"#00695C",fill:"#E0F2F1",words:["because","therefore","as a result","consequently","this shows that","this means that","since","thus","due to","hence"]},
+  {purpose:"Time and order",col:"#6A1B9A",fill:"#F3E5F5",words:["firstly","then","next","after that","meanwhile","eventually","finally","lastly","subsequently","at the same time"]},
+  {purpose:"Emphasising",col:"#E65100",fill:"#FFF3E0",words:["in particular","especially","above all","most importantly","undoubtedly","crucially","significantly","notably","chiefly","above everything"]},
+  {purpose:"Summarising",col:"#2E7D32",fill:"#E8F5E9",words:["in conclusion","overall","to sum up","ultimately","on the whole","in short","to summarise","all in all","in brief","to conclude"]},
+];
+const SDT=[
+  {tell:"She was scared.",show:"Her hands trembled. She pressed herself against the cold wall, hardly daring to breathe."},
+  {tell:"He was angry.",show:"His jaw tightened. He clenched his fists until his knuckles turned white."},
+  {tell:"She was excited.",show:"She could not sit still. A huge grin spread across her face and she kept bouncing on her heels."},
+  {tell:"It was cold.",show:"Her breath came out in little white clouds. She pulled her coat tighter but still shivered."},
+  {tell:"He was sad.",show:"He sat alone by the window, staring at nothing. His shoulders drooped."},
+  {tell:"She was proud.",show:"She stood up straight and lifted her chin. A warm glow spread through her chest."},
+  {tell:"The room was messy.",show:"Clothes covered every surface. Three mugs grew cold on the windowsill."},
+  {tell:"She was nervous.",show:"She kept smoothing her skirt with both hands, checking her watch even though she had just checked it."},
+  {tell:"He was tired.",show:"His eyelids drooped. Each step felt like lifting stone."},
+  {tell:"The food was delicious.",show:"She closed her eyes as she took the first bite. A rich warmth spread through her."},
+];
+const TYPES=[
+  {name:"Story",emoji:"📖",when:"To entertain and take the reader on a journey",tense:"Past tense",col:"#6A1B9A",fill:"#F3E5F5",steps:[{l:"Beginning",b:"Introduce character and setting. Hook the reader immediately."},{l:"Build-up",b:"Something starts to change. Tension grows."},{l:"Problem / Climax",b:"The biggest, most exciting moment."},{l:"Resolution",b:"The problem is solved. Make the character work for it."},{l:"Ending",b:"How is life different now? End with a memorable sentence."}]},
+  {name:"Recount",emoji:"📅",when:"To write about something that really happened",tense:"Past tense",col:"#1565C0",fill:"#E3F2FD",steps:[{l:"Setting the scene",b:"When, where and who with."},{l:"Events in order",b:"Choose the BEST 3 or 4 moments. Do not list everything."},{l:"The highlight",b:"The most memorable moment. Describe in most detail."},{l:"Reflection",b:"How did it make you feel? What will you always remember?"}]},
+  {name:"Person Description",emoji:"👤",when:"To bring someone to life on the page",tense:"Present tense",col:"#AD1457",fill:"#FCE4EC",steps:[{l:"Opening line",b:"One sentence that captures the person — not their name, their essence."},{l:"Appearance",b:"Two or three specific details. Not a head-to-toe list."},{l:"Personality",b:"Always give a REAL EXAMPLE — not just adjectives."},{l:"A memory",b:"One moment that shows their character perfectly."},{l:"How they make you feel",b:"What would your life be like without them?"}]},
+  {name:"Place Description",emoji:"🌍",when:"To create atmosphere and paint a vivid picture",tense:"Present tense",col:"#00695C",fill:"#E0F2F1",steps:[{l:"Overview",b:"Where is it and what kind of place is it?"},{l:"What you see",b:"Specific visual details. Not trees — three ancient oaks."},{l:"Other senses",b:"What do you hear, smell and feel?"},{l:"Atmosphere",b:"What feeling does this place give you?"},{l:"Your connection",b:"Why does this place matter to you?"}]},
+  {name:"Personal Essay",emoji:"✍️",when:"To share your thoughts, opinions and feelings",tense:"Present tense",col:"#E65100",fill:"#FFF3E0",steps:[{l:"Introduction",b:"What are you writing about and why does it matter?"},{l:"Point 1",b:"First main idea with a personal example."},{l:"Point 2",b:"Second idea with a different example."},{l:"Point 3",b:"Most important or most personal point."},{l:"Conclusion",b:"Reflect back. End with a thought that stays."}]},
+  {name:"Instructions",emoji:"📋",when:"To tell someone exactly how to do something",tense:"Present tense — bossy verbs",col:"#2E7D32",fill:"#E8F5E9",steps:[{l:"Title",b:"How to... — clear and specific."},{l:"Introduction",b:"One sentence: what will the reader be able to do?"},{l:"What you need",b:"A bullet list."},{l:"Numbered steps",b:"One action per step. Start every step with a bossy verb."},{l:"Tips",b:"What to watch out for or how to get a better result."}]},
+  {name:"Persuasive Writing",emoji:"🗣️",when:"To convince the reader to agree with you",tense:"Present tense",col:"#B71C1C",fill:"#FFEBEE",steps:[{l:"Hook",b:"A bold statement, shocking fact or rhetorical question."},{l:"Your opinion",b:"State clearly what you think. No sitting on the fence."},{l:"Reason 1",b:"Strongest point with a fact or example."},{l:"Reason 2",b:"Another reason with evidence."},{l:"Counter-argument",b:"Mention the other side, then explain why you disagree."},{l:"Strong closing",b:"Leave the reader in no doubt."}]},
+];
+const DIALOGUE=[
+  {rule:"1",title:"Speech marks go AROUND the spoken words.",wrong:"She said I am very tired.",right:'She said, "I am very tired."'},
+  {rule:"2",title:"Start a new line for every new speaker.",wrong:'"Where are you going?" asked Mum. "To the park," said Ali.',right:'"Where are you going?" asked Mum.\n"To the park," said Ali.'},
+  {rule:"3",title:"Punctuation goes INSIDE the speech marks.",wrong:'"I love ice cream". she said.',right:'"I love ice cream," she said.'},
+  {rule:"4",title:"Use a comma if the sentence would end with a full stop.",wrong:'"The sky is beautiful." she whispered.',right:'"The sky is beautiful," she whispered.'},
+  {rule:"5",title:"Keep question marks and exclamation marks.",wrong:'"Watch out," he yelled.',right:'"Watch out!" he yelled.'},
+  {rule:"6",title:"Upgrade said every single time.",wrong:'"I won," she said. "Really?" he said.',right:'"I won!" she exclaimed. "Really?" he gasped.'},
+];
+const CHECKLIST=[
+  {phase:"Before you start",col:"#00695C",items:["I have planned my writing: beginning, middle and end.","I know my characters and my setting.","I know the type of writing and the correct structure."]},
+  {phase:"While writing",col:"#1565C0",items:["Writing in paragraphs. New idea means new paragraph.","Mixing short AND long sentences.","Using interesting words — not nice, said or went.","Used at least one figure of speech."]},
+  {phase:"After — read it aloud first!",col:"#6A1B9A",items:["Every sentence starts with a capital letter.","Every sentence ends with . ? or !","Names of people and places have capital letters.","Speech has speech marks and correct punctuation.","Checked there/their, your/you're, its/it's.","Commas used in lists and in long sentences.","Each paragraph has more than one sentence.","The ending is satisfying — it does not just stop.","Re-read all the way through. It all makes sense."]},
+  {phase:"Star check — bonus marks!",col:"#AD1457",items:["Used at least three powerful adjectives.","Used at least two interesting adverbs.","Used a simile, metaphor or personification.","Showed feelings — did not just name them.","First sentence grabs the reader.","Last sentence is memorable."]},
+];
+const MISTAKES=[
+  {bad:"Starting every sentence with I",fix:"Try: Laughing loudly, I...  or  It was only then that I..."},
+  {bad:"Starting every paragraph with Then",fix:"Use: Eventually, Shortly after, Suddenly, Meanwhile, By the time"},
+  {bad:"Too many exclamation marks!!!",fix:"One per page is enough. Trust your words instead."},
+  {bad:"One enormous paragraph",fix:"New idea means new paragraph. When in doubt, paragraph more."},
+  {bad:"Ending with then we went home",fix:"Plan your ending before you start. It deserves as much care as your opening."},
+  {bad:"Using said every single time",fix:"Whispered, exclaimed, muttered, replied, snapped, gasped..."},
+  {bad:"Writing very big or very nice",fix:"Just use a better word. Enormous. Magnificent. Stunning."},
+  {bad:"Telling not showing",fix:"Not: she was scared. Try: Her hands trembled and she could not breathe."},
+  {bad:"Changing tense halfway through",fix:"Pick past or present tense and stay in it the whole way through."},
+  {bad:"Rushing the ending",fix:"Your last sentence is what the reader remembers most. Spend time on it."},
+  {bad:"Repeating the same word",fix:"If you used said once, use replied or whispered next time."},
+  {bad:"Writing a lot or very all the time",fix:"Not very big — Enormous. Not a lot of people — Hundreds of people."},
+];
+const TIPS=[
+  {emoji:"📚",col:"#6A1B9A",tip:"Read every day.",body:"Every book you read puts new words and ideas into your brain. Even 15 minutes a day makes a difference."},
+  {emoji:"✏️",col:"#AD1457",tip:"Write something every day.",body:"It does not have to be an essay. A diary entry, a description, a funny scene. The more you write, the easier it gets."},
+  {emoji:"🗣️",col:"#1565C0",tip:"Read your work aloud.",body:"Your ear catches what your eye misses. If you stumble over a sentence, it probably needs fixing."},
+  {emoji:"📓",col:"#00695C",tip:"Collect interesting words.",body:"Keep a notebook of new words you find. Look them up. Write them down. These become your superpowers."},
+  {emoji:"🔁",col:"#E65100",tip:"Always redraft.",body:"Nobody gets it right the first time. The first draft is you telling yourself the story. The second is where you make it great."},
+  {emoji:"🎯",col:"#2E7D32",tip:"Know your reader.",body:"Always think: is this exciting enough? Can they picture it? Would they want to keep reading?"},
+  {emoji:"🌟",col:"#F57F17",tip:"Celebrate your upgrades.",body:"When you change walked slowly to trudged through the mud — notice it. That is brilliant writing."},
+  {emoji:"⏸️",col:"#B71C1C",tip:"Take a break before editing.",body:"Leave your writing for ten minutes, then come back. Fresh eyes spot things you completely missed before."},
+];
+
+function pills(words,col){return words.map(w=>`<span class="pill" style="border-left:3px solid ${col}">${w}</span>`).join('');}
+
+function buildWords(data,outId){
+  document.getElementById(outId).innerHTML=data.map(w=>`
+    <div class="wcard">
+      <div class="wcard-hdr" style="background:${w.col}">Instead of <strong>${w.boring||w.name||w.cat}</strong> — try one of these:</div>
+      <div class="wcard-body">${pills(w.words,w.col)}</div>
+    </div>`).join('');
+}
+
+function buildFigures(){
+  document.getElementById('figures-out').innerHTML=FIGURES.map(f=>`
+    <div class="wcard">
+      <div class="fcard-hdr" style="background:${f.col}"><h3>${f.name}</h3><p>${f.what}</p></div>
+      <div class="fcard-body">
+        <div class="ex-row"><span class="ex-lbl" style="color:${f.col}">e.g.</span>${f.ex1}</div>
+        <div class="ex-row"><span class="ex-lbl" style="color:${f.col}">e.g.</span>${f.ex2}</div>
+      </div>
+    </div>`).join('');
+}
+
+function buildStarters(){
+  document.getElementById('starters-out').innerHTML=STARTERS.map(s=>`
+    <div class="wcard">
+      <div class="wcard-hdr" style="background:${s.col}">${s.group}</div>
+      <div style="background:white">${s.items.map(i=>`<div style="padding:9px 16px;border-bottom:1px solid #F9F9F9;font-size:13px;font-style:italic;line-height:1.5">${i}</div>`).join('')}</div>
+    </div>`).join('');
+}
+
+function buildConns(){
+  document.getElementById('conns-out').innerHTML=CONNS.map(c=>`
+    <div class="wcard">
+      <div class="wcard-hdr" style="background:${c.col}">When you want to ${c.purpose.toLowerCase()}...</div>
+      <div class="wcard-body">${pills(c.words,c.col)}</div>
+    </div>`).join('');
+}
+
+function buildSDT(){
+  document.getElementById('sdt-out').innerHTML=SDT.map(s=>`
+    <div class="wcard" style="margin-bottom:10px">
+      <div class="sdt-tell">❌ ${s.tell}</div>
+      <div class="sdt-show">✅ ${s.show}</div>
+    </div>`).join('');
+}
+
+function buildTypes(){
+  document.getElementById('types-out').innerHTML=TYPES.map(t=>`
+    <div class="wcard" style="margin-bottom:16px">
+      <div style="background:${t.col};padding:14px 16px;color:white">
+        <div style="font-weight:900;font-size:20px;margin-bottom:2px">${t.emoji} ${t.name}</div>
+        <div style="font-size:12px;opacity:.9;font-weight:600;margin-bottom:6px">${t.when}</div>
+        <span style="background:rgba(255,255,255,.25);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">${t.tense}</span>
+      </div>
+      <div style="background:white;padding:10px 16px">
+        ${t.steps.map((s,j)=>`
+          <div class="step-row" style="${j===t.steps.length-1?'border-bottom:none':''}">
+            <div class="step-num" style="background:${t.col}">${j+1}</div>
+            <div style="font-size:13px;line-height:1.5"><strong>${s.l} — </strong>${s.b}</div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function buildDialogue(){
+  document.getElementById('dialogue-out').innerHTML=DIALOGUE.map(d=>`
+    <div class="wcard" style="margin-bottom:12px">
+      <div class="dial-rule"><div class="dial-num">${d.rule}</div><div class="dial-title">${d.title}</div></div>
+      <div class="dial-wrong"><span class="dial-lbl" style="color:#B71C1C">✗ Wrong: </span>${d.wrong}</div>
+      <div class="dial-right" style="white-space:pre-line"><span class="dial-lbl" style="color:#2E7D32">✓ Right: </span>${d.right}</div>
+    </div>`).join('');
+}
+
+let chkState={};
+function buildChecklist(){
+  document.getElementById('checklist-out').innerHTML=CHECKLIST.map((ph,pi)=>`
+    <div class="wcard" style="margin-bottom:14px">
+      <div class="chk-hdr" style="background:${ph.col}">${ph.phase}</div>
+      ${ph.items.map((item,ii)=>{
+        const k=`${pi}-${ii}`;
+        const on=chkState[k];
+        return `<div class="chk-row" onclick="tick('${k}','${ph.col}')">
+          <div class="chk-box" id="cb-${k}" style="border-color:${on?ph.col:'#DDD'};background:${on?ph.col:'white'}">${on?'✓':''}</div>
+          <div style="font-size:13px;line-height:1.5">${item}</div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+}
+function tick(k,col){
+  chkState[k]=!chkState[k];
+  const box=document.getElementById('cb-'+k);
+  if(chkState[k]){box.style.background=col;box.style.borderColor=col;box.textContent='✓';}
+  else{box.style.background='white';box.style.borderColor='#DDD';box.textContent='';}
+}
+function resetChecklist(){chkState={};buildChecklist();}
+
+function buildMistakes(){
+  document.getElementById('mistakes-out').innerHTML=MISTAKES.map(m=>`
+    <div class="wcard" style="margin-bottom:10px">
+      <div style="background:#FFEBEE;padding:10px 14px;font-size:13px;color:#B71C1C;font-weight:700">✗ ${m.bad}</div>
+      <div style="background:white;padding:10px 14px;font-size:13px;line-height:1.5">✓ ${m.fix}</div>
+    </div>`).join('');
+}
+
+function buildTips(){
+  document.getElementById('tips-out').innerHTML=TIPS.map(t=>`
+    <div class="tip-card">
+      <div class="tip-icon" style="background:${t.col}">${t.emoji}</div>
+      <div class="tip-body">
+        <div class="tip-title" style="color:${t.col}">${t.tip}</div>
+        <div class="tip-text">${t.body}</div>
+      </div>
+    </div>`).join('');
+}
+
+// NAV
+const BNAV_IDS=['home','words','figures','starters','checklist'];
+function go(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('on'));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  const ni=document.getElementById('nav-'+id);
+  if(ni)ni.classList.add('on');
+  const bi=BNAV_IDS.indexOf(id);
+  document.querySelectorAll('.bnav-btn')[bi>=0?bi:0].classList.add('on');
+  window.scrollTo(0,0);
+  closeSidebar();
+}
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('on');
+  document.getElementById('overlay').classList.toggle('on');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('on');
+  document.getElementById('overlay').classList.remove('on');
+}
+
+// INIT
+buildWords(WORDS,'words-out');
+buildWords(FEELINGS,'feelings-out');
+buildWords(ADJS,'adjs-out');
+buildWords(ADVS,'advs-out');
+buildFigures();
+buildStarters();
+buildConns();
+buildSDT();
+buildTypes();
+buildDialogue();
+buildChecklist();
+buildMistakes();
+buildTips();
+</script>
+</body>
+</html>
